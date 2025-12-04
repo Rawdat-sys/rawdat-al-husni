@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawdat al-husni - Fafaas' Garden</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --secondary: #8bc34a;
+            --light: #f1f8e9;
+            --dark: #1b5e20;
+            --text: #37474f;
+            --light-text: #f5f5f5;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 1rem;
+        }
+        
+        .search-container input {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .search-container button {
+            background: var(--secondary);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .product-image img.active {
+            display: block;
+        }
+        
+        .image-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        
+        .indicator.active {
+            background: white;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .product-details {
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .product-detail {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .product-discount {
+            color: #e53935;
+            text-decoration: line-through;
+        }
+        
+        .order-form {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .order-form.active {
+            display: block;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            background: #4caf50;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transform: translateX(200%);
+            transition: transform 0.3s ease-out;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666;
+            margin-top: 3rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Rawdat al-husni</span>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search by product code...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nav-menu">
+                    <a href="#" data-category="all">All</a>
+                    <a href="#" data-category="Abaya">Abaya</a>
+                    <a href="#" data-category="Handbag">Handbag</a>
+                    <a href="#" data-category="Accessories">Accessories</a>
+                    <a href="#" data-category="Fragrance">Fragrance</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="products-grid" id="customer-products">
+            <p style="text-align: center; padding: 2rem;">Loading products...</p>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">Order placed successfully!</div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Rawdat al-husni - Fafaas' Garden. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const customerProducts = document.getElementById('customer-products');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        const notification = document.getElementById('notification');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            
+            // Set up event listeners
+            searchBtn.addEventListener('click', handleSearch);
+            navLinks.forEach(link => {
+                link.addEventListener('click', handleCategoryFilter);
+            });
+            
+            // Auto-refresh every 30 seconds to check for new products
+            setInterval(loadProducts, 30000);
+        });
+        
+        // Load products from localStorage
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            renderProducts(products);
+        }
+        
+        // Handle search
+        function handleSearch() {
+            const searchCode = searchInput.value.trim().toLowerCase();
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            
+            if (searchCode) {
+                const filteredProducts = products.filter(p => 
+                    p.code.toLowerCase().includes(searchCode)
+                );
+                renderProducts(filteredProducts);
+            } else {
+                renderProducts(products);
+            }
+        }
+        
+        // Handle category filtering
+        function handleCategoryFilter(e) {
+            e.preventDefault();
+            const category = this.getAttribute('data-category');
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filteredProducts = products.filter(p => p.category === category);
+                renderProducts(filteredProducts);
+            }
+            searchInput.value = '';
+        }
+        
+        // Render products
+        function renderProducts(products) {
+            if (products.length === 0) {
+                customerProducts.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No products available yet. Please check back soon!</p>';
+                return;
+            }
+            
+            let html = '';
+            products.forEach(product => {
+                html += createProductHTML(product);
+            });
+            customerProducts.innerHTML = html;
+            
+            // Initialize slideshow for all products
+            initializeSlideshow();
+        }
+        
+        // Create product HTML
+        function createProductHTML(product) {
+            let finalPrice = product.price;
+            if (product.discount > 0) {
+                finalPrice = product.price - Math.round((product.price * product.discount) / 100);
+            }
+            
+            // Format price with commas for TSH
+            const formatTSH = (amount) => {
+                return new Intl.NumberFormat('en-TZ', {
+                    style: 'currency',
+                    currency: 'TZS',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(amount);
+            };
+            
+            // Create image slideshow
+            let imageHtml = '';
+            let indicatorsHtml = '';
+            
+            if (product.images && product.images.length > 0) {
+                product.images.forEach((img, index) => {
+                    const isActive = index === 0 ? 'active' : '';
+                    imageHtml += `<img src="${img}" class="${isActive}" alt="Product image ${index + 1}">`;
+                    indicatorsHtml += `<div class="indicator ${isActive}" data-index="${index}"></div>`;
+                });
+            } else {
+                // Fallback icon
+                const categoryIcons = {
+                    'Abaya': 'tshirt',
+                    'Handbag': 'shopping-bag',
+                    'Accessories': 'gem',
+                    'Fragrance': 'wind'
+                };
+                const icon = categoryIcons[product.category] || 'box';
+                imageHtml = `<i class="fas fa-${icon}" style="font-size: 3rem;"></i>`;
+            }
+            
+            return `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image">
+                        ${imageHtml}
+                        ${product.images && product.images.length > 1 ? `
+                        <div class="image-indicators">
+                            ${indicatorsHtml}
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-details">
+                            <div class="product-detail">
+                                <span>Color:</span>
+                                <span>${product.color}</span>
+                            </div>
+                            <div class="product-detail">
+                                <span>Category:</span>
+                                <span>${product.category}</span>
+                            </div>
+                            <div class="product-detail">
+                                <span>Code:</span>
+                                <span>${product.code}</span>
+                            </div>
+                            <div class="product-detail">
+                                <span>Price:</span>
+                                <span class="product-price">${formatTSH(finalPrice)}</span>
+                            </div>
+                            ${product.discount > 0 ? `
+                            <div class="product-detail">
+                                <span>Original:</span>
+                                <span class="product-discount">${formatTSH(product.price)}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <button class="btn order-btn" onclick="showOrderForm(${product.id})">Order Now</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Initialize slideshow for all products
+        function initializeSlideshow() {
+            document.querySelectorAll('.product-card').forEach(card => {
+                const productId = card.getAttribute('data-product-id');
+                const images = card.querySelectorAll('.product-image img');
+                const indicators = card.querySelectorAll('.indicator');
+                
+                if (images.length > 1) {
+                    let currentIndex = 0;
+                    let autoRotate = setInterval(() => {
+                        currentIndex = (currentIndex + 1) % images.length;
+                        updateSlideshow(images, indicators, currentIndex);
+                    }, 3000);
+                    
+                    // Store interval ID to clear later if needed
+                    card.dataset.intervalId = autoRotate;
+                    
+                    // Click indicators to change image
+                    indicators.forEach((indicator, index) => {
+                        indicator.addEventListener('click', () => {
+                            clearInterval(autoRotate);
+                            currentIndex = index;
+                            updateSlideshow(images, indicators, currentIndex);
+                            // Restart auto-rotate
+                            autoRotate = setInterval(() => {
+                                currentIndex = (currentIndex + 1) % images.length;
+                                updateSlideshow(images, indicators, currentIndex);
+                            }, 3000);
+                            card.dataset.intervalId = autoRotate;
+                        });
+                    });
+                }
+            });
+        }
+        
+        // Update slideshow
+        function updateSlideshow(images, indicators, index) {
+            images.forEach((img, i) => {
+                img.classList.toggle('active', i === index);
+            });
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+        
+        // Show order form
+        window.showOrderForm = function(productId) {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id == productId);
+            
+            if (!product) return;
+            
+            const orderForm = document.createElement('div');
+            orderForm.className = 'order-form active';
+            orderForm.innerHTML = `
+                <h3>Order: ${product.name}</h3>
+                <div class="form-group">
+                    <label for="customer-name">Your Name</label>
+                    <input type="text" id="customer-name" placeholder="Enter your name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mode of Payment</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <label><input type="radio" name="payment" value="mobile" checked> Mobile Money</label>
+                            <label><input type="radio" name="payment" value="hand"> In Hand</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mode of Delivery</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <label><input type="radio" name="delivery" value="home" checked> Home Delivery</label>
+                            <label><input type="radio" name="delivery" value="pickup"> Pick Up</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn" onclick="placeOrder(${product.id})">Save Order</button>
+                    <button class="btn-outline" onclick="closeOrderForm()">Cancel</button>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    <strong>Note:</strong> Your order will be processed and you'll receive confirmation shortly.
+                </p>
+            `;
+            
+            customerProducts.innerHTML = '';
+            customerProducts.appendChild(orderForm);
+        }
+        
+        // Close order form
+        window.closeOrderForm = function() {
+            loadProducts();
+        }
+        
+        // Place order
+        window.placeOrder = function(productId) {
+            const name = document.getElementById('customer-name').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            
+            if (!name) {
+                alert('Please enter your name.');
+                return;
+            }
+            
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id == productId);
+            
+            if (!product) return;
+            
+            // Save order to localStorage
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const order = {
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                time: new Date().toLocaleTimeString(),
+                name,
+                productName: product.name,
+                payment: payment === 'mobile' ? 'Mobile Money' : 'In Hand',
+                delivery: delivery === 'home' ? 'Home Delivery' : 'Pick Up',
+                paymentStatus: false,
+                deliveryStatus: false
+            };
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            showNotification('Order placed successfully! We will contact you soon.');
+            
+            // Return to products page after 2 seconds
+            setTimeout(() => {
+                window.closeOrderForm();
+            }, 2000);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
